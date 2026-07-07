@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────
+# AI Meeting Assistant — requirements.txt
+# Python >= 3.10 recommended
+# ─────────────────────────────────────────
+
+# ── Audio / Video download ────────────────
+yt-dlp>=2024.4.9               # download audio from YouTube URLs
+pydub>=0.25.1                  # audio file manipulation / format conversion
+ffmpeg-python>=0.2.0           # ffmpeg bindings (ffmpeg binary must be on PATH)
+
+# ── Speech-to-text (local Whisper) ────────
+openai-whisper>=20231117       # OpenAI Whisper (local inference)
+torch>=2.2.0                   # required by Whisper (CPU or CUDA)
+torchaudio>=2.2.0              # audio utilities for torch
+
+# ── Translation (Hindi → English) ─────────
+deep-translator>=1.11.4        # lightweight translation wrapper (Google backend)
+# OR use Helsinki-NLP via transformers:
+# transformers>=4.40.0
+# sentencepiece>=0.2.0
+
+# ── LangChain / LCEL + Mistral ────────────
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-mistralai>=0.1.0     # LangChain integration for Mistral API
+mistralai>=0.4.0               # Mistral official Python SDK (free-tier compatible)
+tiktoken>=0.7.0                # token counting utility
+
+# ── RAG — Embeddings + Vector Store ───────
+chromadb>=0.5.0                # local vector database
+sentence-transformers>=2.7.0   # HuggingFace embedding models
+huggingface-hub>=0.23.0        # model/tokenizer downloads from HF Hub
+transformers>=4.40.0           # HuggingFace transformers (embeddings)
+
+# ── Streamlit UI ──────────────────────────
+streamlit>=1.35.0
+streamlit-chat>=0.1.1          # chat message components
+watchdog>=4.0.0                # faster Streamlit hot-reload
+
+# ── PDF Export ────────────────────────────
+reportlab>=4.2.0               # programmatic PDF generation
+fpdf2>=2.7.9                   # alternative lightweight PDF library
+
+# ── Text / File utilities ─────────────────
+python-dotenv>=1.0.0           # load .env for API keys
+pathlib2>=2.3.7; python_version < "3.10"
+chardet>=5.2.0                 # encoding detection for text files
+
+# ── General utilities ─────────────────────
+numpy>=1.26.0
+tqdm>=4.66.0                   # progress bars
+requests>=2.31.0
+pydantic>=2.7.0                # used internally by LangChain
